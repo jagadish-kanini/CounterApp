@@ -1,24 +1,23 @@
-//
-//  ContentView.swift
-//  CounterApp
-//
-//  Created by Jagadish Mangini on 03/04/26.
-//
-
 import SwiftUI
-
 struct ContentView: View {
+    
+    @State var count = 0
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 20) {
+            
+            Text("Count: \(count)")
+                .font(.largeTitle)
+            
+            Button("Increase") {
+                count += 1
+            }
+            Button("Decrease"){
+                count-=1
+            }
+            Button("Reset"){
+                count=0
+            }
         }
-        .padding()
     }
-}
-
-#Preview {
-    ContentView()
 }
